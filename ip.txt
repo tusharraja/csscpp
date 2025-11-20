@@ -1,0 +1,49 @@
+sudo iptables -L
+
+sudo iptables -P INPUT DROP
+sudo iptables -P FORWARD DROP
+sudo iptables -P OUTPUT ACCEPT
+
+sudo iptables -L
+
+sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+
+sudo iptables -A INPUT -s 192.168.1.100 -j DROP
+
+sudo iptables -L
+
+
+sudo apt install iptables-persistent
+
+or
+
+sudo iptables-save | sudo tee /etc/iptables/rules.v4
+
+
+whoami
+
+ssh students@localhost
+
+sudo apt install openssh-server
+
+sudo systemctl start ssh
+sudo systemctl enable ssh
+
+
+sudo apt update
+sudo apt install curl
+
+
+
+curl http://localhost
+
+
+sudo apt install apache2
+sudo systemctl start apache2
+curl http://localhost
+
+
+ping localhost
+
+

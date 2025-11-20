@@ -1,0 +1,49 @@
+gpg --full-generate-key
+
+gpg --list-keys
+gpg --list-secret-keys
+
+
+gpg --armor --export user@example.com > pubkey.asc
+
+gpg --import pubkey.asc
+
+echo "Hello this is a secret message" > message.txt
+
+gpg --encrypt --recipient user@example.com --armor -o message.asc message.txt
+
+gpg --output decrypted.txt --decrypt message.asc
+
+gpg --detach-sign message.txt
+
+gpg --verify message.txt.sig message.txt
+
+gpg --gen-revoke user@example.com > revoke.asc
+
+
+gpg --clearsign message.txt
+ 
+made new file: message.txt.asc,
+
+gpg --encrypt --sign --recipient recipient@example.com --armor -o message.txt.asc message.txt
+
+gpg --list-keys
+
+
+gpg --sign-key 7A2B9C3D4E5F6789
+
+7A... iS PUB ID IN LISTKEY
+
+gpg --edit-key user@example.com
+
+
+trust
+
+5
+gpg --import revoke.asc
+
+
+gpg --list-keys
+
+
+
